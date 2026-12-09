@@ -1,7 +1,8 @@
 CC = clang
-CFLAGS = -Wall -Wextra -Iinclude
+CFLAGS = -Wall -Wextra -Wpedantic -std=c11 -Iinclude
+LIBTINY_NN = -Llib -ltinynn -lm
 
-SRC = src/main.c src/ball.c src/terminal.c src/paddle.c src/render.c
+SRC = src/main.c src/ball.c src/terminal.c src/paddle.c src/render.c src/data.c
 OBJ = $(SRC:src/%.c=build/%.o)
 
 LIB_OBJ = $(filter-out build/main.o, $(OBJ))
@@ -10,9 +11,10 @@ TEST_SRC = tests/main_test.c
 TEST_OBJ = $(TEST_SRC:tests/%.c=build/tests/%.o)
 
 pong: $(OBJ)
-	$(CC) $^ -o $@
+	$(CC) $^ $(LIBTINY_NN) -o $@
 
 
+# clang -Wall -Wextra -Iinclude -c src/ball.c -o build/ball.o
 # patter rule: .c -> .o
 build/%.o: src/%.c
 	@mkdir -p build
@@ -23,7 +25,7 @@ build/tests/%.o: tests/%.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 test: $(TEST_OBJ) $(LIB_OBJ)
-	$(CC) $^ -o build/test_runner
+	$(CC) $^ $(LIBTINY_NN) -o build/test_runner
 	./build/test_runner
 
 .PHONY: clean test
