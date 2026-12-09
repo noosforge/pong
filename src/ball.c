@@ -81,12 +81,3 @@ void reset_game(struct Ball *ball, struct Field *field, int direction) {
     ball->vy = (rand() % 2) ? 1 : -1;
     ball->speed = 1;
 }
-
-// Show the game score
-void current_game_score(int s1, int s2, struct Field *field) {
-    printf("Player 1: %d", s1);
-    for (int j = 0; j < field->width; j += 2) {
-        printf(" ");
-    }
-    printf("Player 2: %d", s2);
-}

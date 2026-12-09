@@ -21,7 +21,5 @@ void bounce_off_paddles(struct Ball *ball, struct Paddle *paddle1, struct Paddle
 
 // Reset the game
 void reset_game(struct Ball *ball, struct Field *field, int direction);
-// Show the game score
-void current_game_score(int s1, int s2, struct Field *field);
 
 #endif // !BALL_H
