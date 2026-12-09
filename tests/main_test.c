@@ -12,7 +12,7 @@ void test_top_bounce() {
 
     assert((ball.y) == 0);
     assert((ball.vy) == 1);
-};
+}
 
 void test_bottom_bounce() {
     struct Field field = {.width = 40, .height = 12};
@@ -22,7 +22,7 @@ void test_bottom_bounce() {
 
     assert((ball.y) == 11);
     assert((ball.vy) == -1);
-};
+}
 
 void test_bounce_off_left_paddle() {
     struct Paddle paddle1 = {.x = 1, .y = 5, .height = 5};
@@ -34,7 +34,7 @@ void test_bounce_off_left_paddle() {
     assert((ball.x) == 2);
     assert((ball.vx == 1));
     assert((ball.vy) == -1);
-};
+}
 
 void test_bounce_off_right_paddle() {
     struct Paddle paddle1 = {.x = 1, .y = 5, .height = 5};
@@ -46,7 +46,7 @@ void test_bounce_off_right_paddle() {
     assert((ball.x) == 37);
     assert((ball.vx == -1));
     assert((ball.vy) == -1);
-};
+}
 
 int main(void) {
     // we place out tests
