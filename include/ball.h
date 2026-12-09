@@ -6,11 +6,12 @@
 struct Paddle;
 
 struct Ball {
-    int x;
-    int y;
-    int vx;
-    int vy;
+    int x, y;
+    int vx, vy;
+    int speed; // pixel per frame
 };
+
+#define MAX_SPEED 1
 
 void move_ball(struct Ball *ball);
 

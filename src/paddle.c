@@ -12,11 +12,12 @@ void clamp_paddles(struct Field *field, struct Paddle *paddle) {
     }
 }
 
-void ai_move_paddle(struct Field *field, struct Paddle *paddle2, struct Ball *ball) {
-    if (ball->vx <= 0 || ball->x < (field->width) / 2) {
-        // ball moving away from the ai
-        return;
-    }
+void ai_move_paddle(struct Paddle *paddle2, struct Ball *ball) {
+    // TODO: Uncomment once training is over
+    // if (ball->vx <= 0 || ball->x < (field->width) / 2) {
+    //     // ball moving away from the ai
+    //     return;
+    // }
 
     int paddle_center = paddle2->y + paddle2->height / 2;
 

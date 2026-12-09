@@ -32,17 +32,21 @@ void bounce_off_paddles(struct Ball *ball, struct Paddle *paddle1, struct Paddle
 
     // bounce on the left paddle
     if (((ball->x) == paddle1->x && (ball->y) >= paddle1->y) && (ball->y < paddle1->y + paddle1->height)) {
-        int p1_offset = ball->y - get_paddle_center(paddle1);
+        // TODO: Uncomment this once you move to RL and start training it on user's data.
+        // int p1_offset = ball->y - get_paddle_center(paddle1);
 
         (ball->x) = paddle1->x + 1;
         (ball->vx) = abs(ball->vx);
-        (ball->vy) = p1_offset;
-        if (ball->vy > 1) {
-            ball->vy = 1;
-        }
-        if (ball->vy < -1) {
-            ball->vy = -1;
-        }
+
+        (ball->vy) = (rand() % 5) - 2; // -1, 0, 1
+
+        // TODO: Uncomment this once you move to RL and start training it on user's data.
+        // if (ball->vy > 1) {
+        //     ball->vy = 1;
+        // }
+        // if (ball->vy < -1) {
+        //     ball->vy = -1;
+        // }
         if (ball->vy == 0) {
             ball->vy = ((rand() % 2) ? 1 : -1);
         }
@@ -69,9 +73,11 @@ void bounce_off_paddles(struct Ball *ball, struct Paddle *paddle1, struct Paddle
 
 // Reset the game
 void reset_game(struct Ball *ball, struct Field *field, int direction) {
+    // Update the serve to predictable once the RL is introduced
+    (void)direction; // unused, serve randomly
     ball->x = field->width / 2;
-    ball->y = field->height / 2;
-    ball->vx = direction;
+    ball->y = rand() % field->height;
+    ball->vx = (rand() % 2) ? 1 : -1;
     ball->vy = (rand() % 2) ? 1 : -1;
     ball->speed = 1;
 }
