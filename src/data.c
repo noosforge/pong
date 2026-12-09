@@ -21,7 +21,7 @@ int record_frame(FILE *f, struct Field *field, struct Paddle *paddle, struct Bal
 
     // get the action from the heuristic
     int before = paddle->y;
-    ai_move_paddle(field, paddle, ball);
+    heuristic_move_paddle(paddle, ball);
     int after = paddle->y;
     int diff = after - before;
 
@@ -34,7 +34,7 @@ int record_frame(FILE *f, struct Field *field, struct Paddle *paddle, struct Bal
         action = 1;
     }
 
-    paddle->y = before;
+    // No restor the paddle moves
 
     // Write the csv
     fprintf(f, "%f,%f,%f,%f,%f,%f,%f,%d\n", state[0], state[1], state[2], state[3], state[4], state[5], state[6], action);
