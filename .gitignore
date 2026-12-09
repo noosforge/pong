@@ -1,4 +1,5 @@
 build/
 pong
+train
 *.o
 compile_flags.txt
