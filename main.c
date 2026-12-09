@@ -39,6 +39,20 @@ int main(void) {
 
     srand(time(NULL));
 
+    // Network arenas
+    Arena *net_arena = arena_init(1024 * 1024);          // weights, long-lived
+    Arena *scratch_arena = arena_init(1024 * 1024 * 10); // forward pass, reset every frame
+
+    Network *net = NULL;
+    int recording_mode = 0; // TODO: Later add toggle_mode, press r to toggle
+    if (!recording_mode) {
+        net = network_load(net_arena, "pong_weights.bin");
+        if (!net) {
+            fprintf(stderr, "Could not load pong_weights.bin\n");
+            return 1;
+        }
+    }
+
     enable_raw_mode();
     enable_non_blocking();
 
@@ -64,13 +78,15 @@ int main(void) {
         // Move the paddles
         user_move_paddle(&paddle1, &running, c, n);
 
-        int action = record_frame(f, &field, &paddle2, &ball); // ai_move_paddle is called within the function
-
-        if (action == 0) // Move up
-            paddle2.y -= 1;
-        else if (action == 2) // Move down
-            paddle2.y += 1;
-        // else Stay
+        if (recording_mode) {
+            // Heuristic plays, record the frame.
+            // heuristic_move_paddle is called within the function
+            // Don't move the paddle againt based on the action the `record_frame` already did.
+            record_frame(f, &field, &paddle2, &ball);
+        } else {
+            // Network plays, no recording.
+            nn_move_paddle(&field, &paddle2, &ball, net, scratch_arena);
+        }
 
         clamp_paddles(&field, &paddle1);
         clamp_paddles(&field, &paddle2);
@@ -106,7 +122,7 @@ int main(void) {
         // Draw
         draw_field(field, ball, paddle1, paddle2);
 
-        usleep(1000); // 1 millisecond
+        usleep(100000); // 1 millisecond
     }
 
     fclose(f);
