@@ -1,10 +1,7 @@
 #include "terminal.h"
-#include "ball.h"
 #include "fcntl.h"
 #include "termios.h"
 #include "unistd.h"
-#include "world.h"
-#include <stdio.h>
 
 struct termios origin_termios;
 

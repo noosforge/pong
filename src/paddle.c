@@ -32,7 +32,8 @@ void heuristic_move_paddle(struct Paddle *paddle2, struct Ball *ball) {
     } // else stay
 }
 
-void nn_move_paddle(struct Field *field, struct Paddle *paddle2, struct Ball *ball, Network *net, Arena *scratch_arena) {
+void nn_move_paddle(struct Field *field, struct Paddle *paddle2, struct Ball *ball, Network *net, Arena *scratch_arena, float *out_up,
+                    float *out_stay, float *out_down) {
     // Build the state vector. Must exactly match `record_frame`
     float state[7];
     state[0] = (float)ball->x / field->width;
@@ -73,6 +74,11 @@ void nn_move_paddle(struct Field *field, struct Paddle *paddle2, struct Ball *ba
     } else if (action == 2) {
         paddle2->y += 1;
     } // else stay
+
+    // used by `draw_ai_belief`
+    *out_up = forward_cache.predictions->data[0];
+    *out_stay = forward_cache.predictions->data[1];
+    *out_down = forward_cache.predictions->data[2];
 
     // reset the scratch_arena
     arena_reset(scratch_arena);

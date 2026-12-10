@@ -78,14 +78,13 @@ int main(void) {
         // Move the paddles
         user_move_paddle(&paddle1, &running, c, n);
 
+        float up = 0.0f, stay = 0.0f, down = 0.0f;
         if (recording_mode) {
             // Heuristic plays, record the frame.
             // heuristic_move_paddle is called within the function
-            // Don't move the paddle againt based on the action the `record_frame` already did.
             record_frame(f, &field, &paddle2, &ball);
         } else {
-            // Network plays, no recording.
-            nn_move_paddle(&field, &paddle2, &ball, net, scratch_arena);
+            nn_move_paddle(&field, &paddle2, &ball, net, scratch_arena, &up, &stay, &down);
         }
 
         clamp_paddles(&field, &paddle1);
@@ -121,6 +120,9 @@ int main(void) {
 
         // Draw
         draw_field(field, ball, paddle1, paddle2);
+        if (!recording_mode) {
+            draw_ai_belief(up, stay, down);
+        }
 
         usleep(100000); // 1 millisecond
     }
